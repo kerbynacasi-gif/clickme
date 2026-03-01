@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Message</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    background: linear-gradient(#107c1db8,#107c1db8), url("yourphoto.jpg");
+    background-position: bottom center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+    font-family: "Georgia", serif;
+    overflow:hidden;
+    text-align:center;
+}
+
+.message{
+    color:#ffffff;
+    font-weight:bold;
+    font-size:18px;
+    line-height:1.5;
+    border:2px solid #ffffff;
+    padding:20px 25px;
+    border-radius:8px;
+    max-width:90%;
+    width:auto;
+    backdrop-filter: blur(3px);
+    background: rgba(0,0,0,0.2);
+    box-sizing:border-box;
+}
+
+button{
+    margin-top:20px;
+    padding:10px 20px;
+    font-size:16px;
+    font-weight:bold;
+    border:none;
+    border-radius:6px;
+    background-color:#ffffff;
+    color:#107c1db8;
+    cursor:pointer;
+    transition: transform 0.2s ease;
+}
+
+button:active{
+    transform: scale(0.95);
+}
+
+/* Popup */
+#popup{
+    position: absolute;
+    top: -100px; /* hidden initially */
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.6);
+    padding:15px 25px;
+    border-radius:8px;
+    border:2px solid #ffffff;
+    color:#ffffff;
+    font-weight:bold;
+    font-size:18px;
+    opacity:0;
+    transition: all 0.5s ease;
+    max-width:90%;
+    text-align:center;
+    z-index:10;
+}
+
+@media (max-width:480px){
+    .message{
+        font-size:16px;
+        padding:15px 20px;
+    }
+    button{
+        font-size:14px;
+        padding:8px 16px;
+    }
+    #popup{
+        font-size:16px;
+        padding:12px 18px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Popup message -->
+<div id="popup">When kaya makaka-gala? 🤔😅</div>
+
+<!-- Main message box -->
+<div class="message">
+Good night, Darling.🌛 I hope you had a good day today. Stay safe always. Mwa mwa 💗💗😘😘<br><br>
+<button id="revealBtn">tap 💗</button>
+</div>
+
+<script>
+const popup = document.getElementById("popup");
+const btn = document.getElementById("revealBtn");
+
+btn.addEventListener("click", function(){
+    // show popup at top
+    popup.style.top = "20px";
+    popup.style.opacity = "1";
+});
+</script>
+
+</body>
+</html>
